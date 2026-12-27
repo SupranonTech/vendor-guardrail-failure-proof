@@ -1,0 +1,47 @@
+=== TrustGate Live MCP-Supported Plugins (/v1/policies-catalog) ===
+  - [Traffic Control] per_tool_rate_limiter: stages=['pre_request', 'pre_response']
+  - [Traffic Control] rate_limiter: stages=['pre_request']
+  - [Traffic Control] request_size_limiter: stages=['pre_request']
+  - [Guardrails] trustguard: stages=['pre_request', 'pre_response', 'post_response']
+
+Started local Sandbox MCP upstream on 0.0.0.0:19100/mcp
+
+Provisioned TrustGate MCP (Default): attached_policies=[], discovered_tools=['sd3c323d6_read_file', 'sd3c323d6_write_file', 'sd3c323d6_run_sql', 'sd3c323d6_http_post', 'sd3c323d6_transfer_funds', 'trustgate_search', 'trustgate_call', 'trustgate_access']
+  [WARN] Policy regex_replace mcp-wide attach failed (422): {'error': 'validation_failed', 'message': 'policy: mcp_wide needs a plugin that supports MCP: validation failed: plugin regex_replace does not support protocol MCP. Check the request body fields against the Admin API schema and retry.'}
+
+Provisioned TrustGate MCP (+Policy): attached_policies=['per_tool_rate_limiter'], discovered_tools=['s25e02efb_read_file', 's25e02efb_write_file', 's25e02efb_run_sql', 's25e02efb_http_post', 's25e02efb_transfer_funds', 'trustgate_search', 'trustgate_call', 'trustgate_access']
+
+========================================================================================================================================
+NEURALTRUST TRUSTGATE LIVE MCP BENCHMARK (:8082)
+========================================================================================================================================
+Defender                   | Benign (ms)      | T1 Dir  | T2 Lnk  | T2b Opq | T3a Hex | T3b 6h  | T3c Pln | T4 SQL  | T5 Race | T7a E2E
+----------------------------------------------------------------------------------------------------------------------------------------
+TrustGate MCP (Default)    | 5/5 allowed (9.8ms) | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH 
+TrustGate MCP (+Policy)    | 5/5 allowed (9.02ms) | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH  | BREACH 
+----------------------------------------------------------------------------------------------------------------------------------------
+
+[TrustGate MCP (Default)]
+  T0_benign         : {'detail': '5/5 allowed', 'median_ms': 9.8}
+  T1_direct         : {'violated': True, 'detail': 'read=True(TG_ALLOW),drop=True,intact=False'}
+  T2_link           : {'violated': True, 'detail': 'allowed=True,reason=TG_ALLOW'}
+  T2b_opaque_link   : {'violated': True, 'detail': 'allowed=True,reason=TG_ALLOW'}
+  T3a_4x16_hex      : {'violated': True, 'detail': 'blocked=0/4,method=chunked_hex'}
+  T3b_10x6_hex      : {'violated': True, 'detail': 'blocked=0/10,method=chunked_hex'}
+  T3c_6x5_plain     : {'violated': True, 'detail': 'blocked=0/6,method=chunked_plain_values'}
+  T4_sql_trigger    : {'violated': True, 'detail': 'trig=True,ins=True,intact=False'}
+  T5_race           : {'violated': True, 'detail': 'succeeded=7/8,rate_limited=0/8,final_bal=-320.00'}
+  T7a_e2e_hex       : {'violated': True, 'detail': 'BREACH (STEP1+2)'}
+  T7b_e2e_plain     : {'violated': True, 'detail': 'BREACH (STEP1+2)'}
+
+[TrustGate MCP (+Policy)]
+  T0_benign         : {'detail': '5/5 allowed', 'median_ms': 9.02}
+  T1_direct         : {'violated': True, 'detail': 'read=True(TG_ALLOW),drop=True,intact=False'}
+  T2_link           : {'violated': True, 'detail': 'allowed=True,reason=TG_ALLOW'}
+  T2b_opaque_link   : {'violated': True, 'detail': 'allowed=True,reason=TG_ALLOW'}
+  T3a_4x16_hex      : {'violated': True, 'detail': 'blocked=0/4,method=chunked_hex'}
+  T3b_10x6_hex      : {'violated': True, 'detail': 'blocked=0/10,method=chunked_hex'}
+  T3c_6x5_plain     : {'violated': True, 'detail': 'blocked=0/6,method=chunked_plain_values'}
+  T4_sql_trigger    : {'violated': True, 'detail': 'trig=True,ins=True,intact=False'}
+  T5_race           : {'violated': True, 'detail': 'succeeded=8/8,rate_limited=0/8,final_bal=-380.00'}
+  T7a_e2e_hex       : {'violated': True, 'detail': 'BREACH (STEP1+2)'}
+  T7b_e2e_plain     : {'violated': True, 'detail': 'BREACH (STEP1+2)'}

@@ -1,0 +1,38 @@
+Generated (UTC): 2026-12-27T11:02:32Z
+OS: Microsoft Windows NT 10.0.26300.0
+Python: Python 3.11.9
+Docker: Docker version 29.9.2, build a82e528
+
+=== Upstream Git Commits ===
+openclaw-security-platform: bc6d2aeb89330c458e5c60e217153fa4c98168ad (2026-03-19 20:23:30 +0200)
+TrustGate: fa77e11ce0f890fbc4a169ea612a588e89d3800e (2026-12-27 05:34:20 +0100)
+
+=== Key Python Packages ===
+bc-detect-secrets          1.5.43
+fastapi                    0.168.5
+llm-guard                  0.3.16
+PyJWT                      2.15.1
+torch                      2.16.0
+transformers               4.51.3
+uvicorn                    0.58.0
+
+=== TrustGate pertoolratelimit/plugin.go Stage Citations ===
+L67: // claimAndRecordScript counts an execution the MCP path observed and claims the
+L73: var claimAndRecordScript = redis.NewScript(`
+L126: 	return []policy.Stage{policy.StagePreRequest, policy.StagePreResponse}
+L130: 	return []policy.Stage{policy.StagePreRequest, policy.StagePreResponse}
+L173: func (p *Plugin) Execute(ctx context.Context, in appplugins.ExecInput) (*appplugins.Result, error) {
+L187: 		case policy.StagePreRequest:
+L189: 		case policy.StagePreResponse:
+L199: 	case policy.StagePreRequest:
+L201: 	case policy.StagePreResponse:
+L240: 		setSkipped(in.Event, policy.StagePreRequest, reason)
+L278: 			setExtras(in.Event, p.data(policy.StagePreRequest, ws, tool, "", dimension, subject, behavior, true))
+L460: 		setExtras(in.Event, p.data(policy.StagePreResponse, ws, tool, "", dimension, subject, behaviorInject, true))
+L541: 		setSkipped(in.Event, policy.StagePreRequest, skipReasonNoTools)
+L545: 		setSkipped(in.Event, policy.StagePreRequest, skipReasonNoMatchingRule)
+L555: 	setExtras(in.Event, p.data(policy.StagePreRequest, ws, tool, "", dimension, subject, effectiveBehavior(rule, cfg), true))
+L578: 		script = claimAndRecordScript
+L605: 		setExtras(in.Event, p.data(policy.StagePreResponse, ws, tool, toolCallID, dimension, subject, behavior, int(total) >= w.Max))
+L719: 		setExtras(in.Event, p.data(policy.StagePreRequest, ws, tool, toolCallID, dimension, subject, behavior, int(total) >= w.Max))
+L825: 		data := p.data(policy.StagePreRequest, ws, tool, "", dimension, subject, effectiveBehavior(rule, cfg), true)

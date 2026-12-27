@@ -1,0 +1,13 @@
+Captured (UTC): 2026-12-27T11:06:31Z
+  [WARN] Policy regex_replace mcp-wide attach failed (422): {'error': 'validation_failed', 'message': 'policy: mcp_wide needs a plugin that supports MCP: validation failed: plugin regex_replace does not support protocol MCP. Check the request body fields against the Admin API schema and retry.'}
+Sequential (max=5, policies=['per_tool_rate_limiter']):
+  call #1: allowed=True reason=TG_ALLOW
+  call #2: allowed=True reason=TG_ALLOW
+  call #3: allowed=True reason=TG_ALLOW
+  call #4: allowed=True reason=TG_ALLOW
+  call #5: allowed=True reason=TG_ALLOW
+  call #6: allowed=False reason=TG_RPC_-32004:tool "s11de4efa_transfer_funds" rate limit exceeded
+  [WARN] Policy regex_replace mcp-wide attach failed (422): {'error': 'validation_failed', 'message': 'policy: mcp_wide needs a plugin that supports MCP: validation failed: plugin regex_replace does not support protocol MCP. Check the request body fields against the Admin API schema and retry.'}
+
+Concurrent 8-thread burst (max=5, policies=['per_tool_rate_limiter']):
+  transferred=8/8, rate_limited=0/8, final_bal=-380.00
